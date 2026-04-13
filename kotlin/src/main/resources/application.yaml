@@ -1,0 +1,24 @@
+spring:
+  profiles:
+    active: ollama
+  application:
+    name: agent99
+  ai:
+    ollama:
+      base-url: http://127.0.0.1:11434
+      chat:
+        options:
+          model: gemma4:E4B
+    openai:
+      api-key: ${AZURE_OPENAI_API_KEY}
+      base-url: ${AZURE_OPENAI_ENDPOINT}
+      chat:
+        options:
+          model: gpt-5.4
+          http-headers:
+            api-key: ${AZURE_OPENAI_API_KEY}
+
+brave:
+  api:
+    key: ${BRAVE_API_KEY}
+    resultCount: 10
