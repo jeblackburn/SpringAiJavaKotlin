@@ -17,17 +17,18 @@ public class Agent99Configuration {
 
     @Bean
     @Profile("ollama")
-    public ChatClient ollamaChatClient(OllamaChatModel ollamaChatModel, ActiveTools tools, BraveWebSearchTool bwst, WebSearchTool wst) {
-        return ChatClient.builder(ollamaChatModel)
-                .defaultTools(tools.getTools().toArray())
+    public ChatClient ollamaChatClient(OllamaChatModel ollamaChatModel, ActiveTools defaultTools) {
+        ChatClient chatClient = ChatClient.builder(ollamaChatModel)
+                .defaultTools(defaultTools.getTools())
                 .build();
+        return chatClient;
     }
 
     @Bean
-    @Profile("grove")
-    public ChatClient openAiChatClient(OpenAiChatModel openAiChatModel, ActiveTools tools, BraveWebSearchTool bwst) {
+    @Profile("openai")
+    public ChatClient openAiChatClient(OpenAiChatModel openAiChatModel, ActiveTools defaultTools) {
         return ChatClient.builder(openAiChatModel)
-//                .defaultTools(new WebSearchTool(bwst))
+                .defaultTools(defaultTools.getTools())
                 .build();
     }
 

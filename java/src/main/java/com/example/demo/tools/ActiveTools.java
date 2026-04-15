@@ -20,8 +20,8 @@ public class ActiveTools {
         tools.add(tool);
     }
 
-    public List<Object> getTools() {
-        return Collections.unmodifiableList(tools);
+    public Object[] getTools() {
+        return Collections.unmodifiableList(tools).toArray();
     }
 }
 

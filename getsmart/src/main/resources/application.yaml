@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: getsmart
+  profiles:
+    active:
+      - ollama
+      - langchain
+  main:
+    web-application-type: none
+  ai:
+    ollama:
+      base-url: http://127.0.0.1:11434
+      chat:
+        options:
+          model: gemma4:E4B
+    openai:
+      api-key: ${AZURE_OPENAI_API_KEY}
+      base-url: ${AZURE_OPENAI_ENDPOINT}
+      chat:
+        options:
+          model: gpt-5.4
+          http-headers:
+            api-key: ${AZURE_OPENAI_API_KEY}
+logging:
+  level:
+    org:
+      springframework: INFO
+      springframework.boot.autoconfigure.logging: INFO
+      springaicommunity: INFO
+    root: INFO
+brave:
+  api:
+    key: ${BRAVE_API_KEY}
+    resultCount: 10
+
+langchain:
+  openai:
+    chat-model:
+      model-name: gpt-5.4
+      api-key: ${AZURE_OPENAI_API_KEY}
+      base-url: ${AZURE_OPENAI_ENDPOINT}/v1
+      log-requests: true
+      log-responses: true
+  ollama:
+    chat-model:
+      model-name: gemma4:E4B
+      base-url: http://localhost:11434
+

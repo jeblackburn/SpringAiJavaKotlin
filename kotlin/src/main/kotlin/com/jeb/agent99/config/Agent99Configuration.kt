@@ -19,14 +19,14 @@ class Agent99Configuration {
     @Profile("ollama")
     fun ollamaChatClient(ollamaChatModel: OllamaChatModel, tools: ActiveTools, wst: WebSearchTool, bwst: BraveWebSearchTool): ChatClient =
         ChatClient.builder(ollamaChatModel)
-//            .defaultTools(wst)
+            .defaultTools(wst)
             .build()
 
     @Bean
-    @Profile("grove")
+    @Profile("openai")
     fun openAiChatClient(openAiChatModel: OpenAiChatModel, tools: ActiveTools): ChatClient =
         ChatClient.builder(openAiChatModel)
-            .defaultTools(tools.getTools())
+//            .defaultTools(tools.getTools())
             .build()
 
     @Bean

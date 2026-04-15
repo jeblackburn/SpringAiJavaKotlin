@@ -21,7 +21,7 @@ class Agent99Cli(val chatClient: ChatClient, val wst: WebSearchTool, val bwst: B
                 .prompt()
                 .system("Use your existing knowledge to answer questions. If answers require more current data, consult your tools for a solution.")
                 .user("Summarize the final of the 2026 Monte Carlo tennis tournament.")
-                .tools(WebSearchTool(bwst))
+//                .tools(WebSearchTool(bwst))
                 .call()
                 .content()
         )
